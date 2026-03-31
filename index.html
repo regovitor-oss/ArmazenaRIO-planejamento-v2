@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ArmazenaRIO · Plano do Projeto</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root {
+  --bg: #0C0E14;
+  --surface: #13151E;
+  --surface2: #1A1D28;
+  --surface3: #222536;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #E8EAF0;
+  --muted: #7A7E96;
+  --muted2: #555A72;
+  --blue: #4F8EF7;
+  --blue-dim: rgba(79,142,247,0.15);
+  --teal: #2DD4BF;
+  --teal-dim: rgba(45,212,191,0.15);
+  --amber: #F59E0B;
+  --amber-dim: rgba(245,158,11,0.15);
+  --green: #34D399;
+  --green-dim: rgba(52,211,153,0.12);
+  --red: #F87171;
+  --red-dim: rgba(248,113,113,0.12);
+  --purple: #A78BFA;
+  --purple-dim: rgba(167,139,250,0.15);
+  --f1: #4F8EF7;
+  --f2: #2DD4BF;
+  --f3: #A78BFA;
+  --obra: #F59E0B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; min-height: 100vh; }
+
+/* ─── Layout ─── */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 240px; flex-shrink: 0; background: var(--surface);
+  border-right: 1px solid var(--border); display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 160;
+  transition: transform 0.25s ease;
+}
+.main { margin-left: 240px; flex: 1; padding: 32px; max-width: 1100px; }
+
+/* ─── Sidebar ─── */
+.logo-wrap { padding: 24px 20px 16px; border-bottom: 1px solid var(--border); }
+.logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+.logo span { color: var(--blue); }
+.logo-sub { font-size: 11px; color: var(--muted); margin-top: 2px; letter-spacing: 0.5px; }
+.nav { padding: 12px 8px; flex: 1; }
+.nav-section { font-size: 10px; font-weight: 600; color: var(--muted2); text-transform: uppercase; letter-spacing: 1px; padding: 14px 12px 6px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--muted); transition: all 0.15s; margin-bottom: 2px; }
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--surface3); color: var(--text); }
+.nav-item .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.nav-item .icon { font-size: 15px; width: 18px; text-align: center; }
+.sidebar-kpi { padding: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+.skpi { background: var(--surface2); border-radius: 8px; padding: 10px 12px; }
+.skpi .lbl { font-size: 10px; color: var(--muted); letter-spacing: 0.3px; margin-bottom: 3px; }
+.skpi .val { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+
+/* ─── Header ─── */
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; }
+.page-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+.page-sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+/* ─── View ─── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ─── KPI Row ─── */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.kpi-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+.kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.kpi-card.blue { border-color: rgba(79,142,247,0.3); } .kpi-card.blue .kpi-val { color: var(--blue); }
+.kpi-card.green { border-color: rgba(52,211,153,0.3); } .kpi-card.green .kpi-val { color: var(--green); }
+.kpi-card.amber { border-color: rgba(245,158,11,0.3); } .kpi-card.amber .kpi-val { color: var(--amber); }
+.kpi-card.purple { border-color: rgba(167,139,250,0.3); } .kpi-card.purple .kpi-val { color: var(--purple); }
+
+/* ─── Phase Timeline ─── */
+.phase-timeline { margin-bottom: 28px; }
+.pt-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.section-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.2px; }
+.phase-strip { position: relative; height: 52px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+.phase-block { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 12px; font-size: 11px; font-weight: 600; font-family: 'Syne', sans-serif; letter-spacing: 0.3px; }
+.month-ticks { display: flex; margin-bottom: 4px; }
+.tick { flex: 1; text-align: center; font-size: 10px; color: var(--muted2); border-left: 1px solid var(--border); padding-top: 2px; }
+.tick.major { color: var(--muted); font-weight: 500; }
+.progress-indicator { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.6); box-shadow: 0 0 8px rgba(255,255,255,0.3); z-index: 10; }
+.progress-label { position: absolute; top: -20px; transform: translateX(-50%); font-size: 10px; color: white; white-space: nowrap; background: var(--surface3); padding: 2px 6px; border-radius: 4px; }
+
+/* ─── Task ─── */
+.task-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: all 0.15s; }
+.task-item:hover { border-color: var(--border2); background: var(--surface3); }
+.task-item.done { opacity: 0.55; }
+.task-item.done .task-name { text-decoration: line-through; }
+.task-top { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.task-check { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--muted2); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; cursor: pointer; }
+.task-check.checked { background: var(--green); border-color: var(--green); }
+.task-check svg { display: none; }
+.task-check.checked svg { display: block; }
+.task-name { font-size: 12.5px; font-weight: 500; line-height: 1.4; }
+.task-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.task-tag { font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 500; }
+.task-date { font-size: 10px; color: var(--muted); margin-left: auto; }
+.task-value { font-size: 10px; font-weight: 600; color: var(--amber); }
+
+/* ─── Budget Table ─── */
+.budget-section { margin-bottom: 28px; }
+.budget-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { padding: 10px 16px; text-align: left; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); background: var(--surface2); }
+tbody td { padding: 11px 16px; border-bottom: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--surface2); }
+.tr-total td { background: var(--surface2) !important; font-weight: 600; }
+.badge-sm { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+.text-right { text-align: right; }
+.text-muted { color: var(--muted); }
+.text-green { color: var(--green); }
+.text-amber { color: var(--amber); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-purple { color: var(--purple); }
+.text-teal { color: var(--teal); }
+.fw-600 { font-weight: 600; }
+
+/* ─── Progress Bar ─── */
+.prog-bar-wrap { margin-bottom: 10px; }
+.prog-bar-label { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px; }
+.prog-bar-track { height: 6px; background: var(--surface3); border-radius: 3px; overflow: hidden; }
+.prog-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+/* ─── Chart ─── */
+.chart-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+.chart-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+
+/* ─── Boxes ─── */
+.boxes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+.box-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.box-card-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.box-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.box-row:last-child { border-bottom: none; }
+.box-row .bl { font-size: 12px; color: var(--muted); }
+.box-row .bv { font-size: 13px; font-weight: 500; }
+
+/* ─── Timeline ─── */
+.tl-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+.tl-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); }
+.tl-row:last-child { border-bottom: none; }
+.tl-month { width: 80px; flex-shrink: 0; padding: 14px 16px; font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.tl-month .month-num { font-size: 20px; letter-spacing: -1px; }
+.tl-month .month-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.tl-phase-dot { width: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--border); }
+.tl-phase-line { width: 3px; height: 100%; min-height: 60px; border-radius: 2px; }
+.tl-content { flex: 1; padding: 14px 16px; }
+.tl-event { margin-bottom: 8px; }
+.tl-event:last-child { margin-bottom: 0; }
+.tl-event-title { font-size: 13px; font-weight: 500; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tl-event-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.tl-metrics { padding: 14px 16px; width: 200px; flex-shrink: 0; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.tl-metric .ml { font-size: 10px; color: var(--muted); }
+.tl-metric .mv { font-size: 13px; font-weight: 600; }
+
+/* ─── Pills ─── */
+.pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; font-family: 'Syne', sans-serif; }
+
+/* ─── Two col ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+
+/* ─── Phase Legend ─── */
+.phase-legend { display: flex; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+.pl-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.pl-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+/* ─── Save Toast ─── */
+.save-toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--surface3); border: 1px solid var(--green);
+  color: var(--green); padding: 10px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px;
+  opacity: 0; transform: translateY(12px); transition: all 0.25s ease;
+  pointer-events: none; z-index: 9999;
+}
+.save-toast.show { opacity: 1; transform: translateY(0); }
+
+/* ─── Highlight box (Mamute quote) ─── */
+.quote-banner {
+  background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.05));
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.quote-banner .qb-label { font-size: 11px; color: var(--amber); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.quote-banner .qb-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); }
+.quote-banner .qb-sub { font-size: 11px; color: var(--muted); }
+.qb-divider { width: 1px; height: 40px; background: rgba(245,158,11,0.3); }
+
+/* ─── Mobile ─── */
+.mob-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 150; }
+.mob-overlay.open { display: block; }
+.mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); z-index: 200; padding: 6px 4px 10px; justify-content: space-around; }
+.mob-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 8px; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: 9px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.3px; min-width: 52px; transition: all 0.15s; }
+.mob-btn .mob-icon { font-size: 17px; line-height: 1.2; }
+.mob-btn.active { color: var(--blue); }
+.mob-more-menu { display: none; position: fixed; bottom: 72px; right: 12px; background: var(--surface); border: 1px solid var(--border2); border-radius: 12px; padding: 8px; z-index: 300; min-width: 190px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.mob-more-item { padding: 11px 16px; cursor: pointer; font-size: 13px; border-radius: 8px; transition: background 0.12s; }
+.mob-more-item:hover { background: var(--surface2); }
+
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); width: 260px; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 16px 14px 80px; }
+  .mobile-nav { display: flex; }
+  .kpi-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-val { font-size: 17px; }
+  .kpi-lbl { font-size: 10px; }
+  .two-col { grid-template-columns: 1fr; }
+  .boxes-grid { grid-template-columns: 1fr; }
+  .page-title { font-size: 20px; }
+  .page-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+  .tl-metrics { display: none; }
+  .tl-phase-dot { display: none; }
+  .tl-month { width: 52px; padding: 10px; }
+  .tl-month .month-num { font-size: 16px; }
+  .save-toast { bottom: 76px; right: 12px; font-size: 12px; padding: 8px 14px; }
+  .phase-strip { height: 40px; }
+  .phase-block { font-size: 9px; padding-left: 6px; }
+  .quote-banner { flex-direction: column; gap: 10px; }
+  .qb-divider { display: none; }
+  /* Hide less important table cols on mobile */
+  .hide-mob { display: none; }
+  table { font-size: 12px; }
+  thead th, tbody td { padding: 9px 10px; }
+}
+@media (min-width: 769px) {
+  .mobile-nav { display: none !important; }
+  .mob-overlay { display: none !important; }
+  .mob-more-menu { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- Mobile overlay -->
+<div class="mob-overlay" id="mob-overlay" onclick="closeSidebar()"></div>
+
+<!-- ─── Sidebar ─── -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="logo">Armazena<span>RIO</span></div>
+      <span onclick="closeSidebar()" style="cursor:pointer;color:var(--muted);font-size:18px;display:none;" id="close-btn">✕</span>
+    </div>
+    <div class="logo-sub">PLANO DO PROJETO · 2026</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Visão Geral</div>
+    <div class="nav-item active" id="nav-overview" onclick="setView('overview',this)"><span class="icon">◈</span> Dashboard</div>
+    <div class="nav-item" id="nav-timeline" onclick="setView('timeline',this)"><span class="icon">◷</span> Cronograma</div>
+    <div class="nav-section">Fases</div>
+    <div class="nav-item" id="nav-fase0" onclick="setView('fase0',this)"><span class="dot" style="background:var(--obra)"></span> Obra & Pré-lançamento</div>
+    <div class="nav-item" id="nav-fase1" onclick="setView('fase1',this)"><span class="dot" style="background:var(--f1)"></span> Fase 1 · Operação</div>
+    <div class="nav-item" id="nav-fase2" onclick="setView('fase2',this)"><span class="dot" style="background:var(--f2)"></span> Fase 2 · Expansão</div>
+    <div class="nav-item" id="nav-fase3" onclick="setView('fase3',this)"><span class="dot" style="background:var(--f3)"></span> Fase 3 · Escala</div>
+    <div class="nav-section">Recursos</div>
+    <div class="nav-item" id="nav-budget" onclick="setView('budget',this)"><span class="icon">◎</span> Orçamento Mamute</div>
+    <div class="nav-item" id="nav-boxes" onclick="setView('boxes',this)"><span class="icon">⬡</span> Boxes · Mix & Metragem</div>
+    <div class="nav-item" id="nav-financial" onclick="setView('financial',this)"><span class="icon">⟁</span> Projeção Financeira</div>
+  </nav>
+  <div class="sidebar-kpi">
+    <div class="skpi"><div class="lbl">MAMUTE · TOTAL ORÇADO</div><div class="val" style="color:var(--amber)">R$ 182.075</div></div>
+    <div class="skpi"><div class="lbl">PAYBACK ESTIMADO</div><div class="val" style="color:var(--green)">Mês 30</div></div>
+    <div class="skpi"><div class="lbl">BOXES TOTAIS</div><div class="val" style="color:var(--blue)">85 boxes · 367m²</div></div>
+  </div>
+</aside>
+
+<!-- ─── Main ─── -->
+<main class="main">
+
+<!-- Mobile header bar -->
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;" id="mob-topbar">
+  <div class="logo" style="font-size:16px;">Armazena<span style="color:var(--blue)">RIO</span></div>
+  <button onclick="openSidebar()" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:16px;cursor:pointer;">☰</button>
+</div>
+
+<!-- ════ OVERVIEW ════ -->
+<div id="view-overview" class="view active">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Dashboard do Projeto</div>
+      <div class="page-sub">Acompanhamento global · ArmazenaRIO · Itaguaí, RJ</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted)">Mês atual: <span id="current-month-label" style="color:var(--text);font-weight:600">—</span></div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card blue"><div class="kpi-lbl">CAPEX Mamute (real)</div><div class="kpi-val">R$ 182k</div><div class="kpi-sub">85 boxes · orç. 6541-2026</div></div>
+    <div class="kpi-card amber"><div class="kpi-lbl">Total Boxes (Mamute)</div><div class="kpi-val">85 boxes</div><div class="kpi-sub">367m² · 55–65 dias obra</div></div>
+    <div class="kpi-card green"><div class="kpi-lbl">Receita Plena (F3)</div><div class="kpi-val">R$ 90k/mês</div><div class="kpi-sub">~R$ 60k lucro/mês</div></div>
+    <div class="kpi-card purple"><div class="kpi-lbl">Breakeven Operacional</div><div class="kpi-val">Mês 6</div><div class="kpi-sub">~R$ 23k/mês receita</div></div>
+  </div>
+
+  <div class="phase-timeline">
+    <div class="pt-header">
+      <div class="section-title">Linha do Tempo — 34 meses</div>
+      <div style="font-size:12px;color:var(--muted)">Navegue: <span id="slider-month-val" style="color:var(--text);font-weight:600">Mês 1</span></div>
+    </div>
+    <div class="phase-legend">
+      <div class="pl-item"><div class="pl-dot" style="background:var(--obra)"></div>Obra / CAPEX</div>
+      <div class="pl-item"><div class="pl-dot" style="background:var(--f1)"></div>Fase 1 · 47 boxes</div>
+      <div class="pl-item"><div class="pl-dot" style="background:var(--f2)"></div>Fase 2 · Expansão</div>
+      <div class="pl-item"><div class="pl-dot" style="background:var(--f3)"></div>Fase 3 · Escala Total</div>
+    </div>
+    <div style="position:relative;">
+      <div class="month-ticks" id="month-ticks"></div>
+      <div class="phase-strip" id="phase-strip">
+        <div class="phase-block" style="left:0%;width:8.8%;background:rgba(245,158,11,0.25);color:var(--amber);">🔨 Obra</div>
+        <div class="phase-block" style="left:5.9%;width:17.6%;background:rgba(79,142,247,0.2);color:var(--blue);">F1 · Ramp</div>
+        <div class="phase-block" style="left:17.6%;width:35.3%;background:rgba(45,212,191,0.2);color:var(--teal);">Fase 2 · Crescimento</div>
+        <div class="phase-block" style="left:52.9%;width:47.1%;background:rgba(167,139,250,0.2);color:var(--purple);">Fase 3 · Escala & Payback</div>
+        <div class="progress-indicator" id="progress-line" style="left:0%">
+          <div class="progress-label" id="progress-label">Mês 1</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--muted);">
+      <span>Mês:</span>
+      <input type="range" min="1" max="34" value="1" id="month-slider" style="flex:1;accent-color:var(--blue);" oninput="updateMonth(this.value)">
+      <span style="font-weight:600;color:var(--text);min-width:52px;">Mês <span id="slider-month-num">1</span></span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-wrap" style="margin-bottom:0"><div class="chart-title">Progresso por Fase</div><div id="phase-progress-bars"></div></div>
+    <div class="chart-wrap" style="margin-bottom:0"><div class="chart-title">Tarefas por Status</div><div id="tasks-summary"></div></div>
+  </div>
+
+  <div style="margin-top:24px;">
+    <div class="section-title" style="margin-bottom:14px">Próximas ações pendentes</div>
+    <div id="next-tasks-list"></div>
+  </div>
+</div>
+
+<!-- ════ TIMELINE ════ -->
+<div id="view-timeline" class="view">
+  <div class="page-header">
+    <div><div class="page-title">Cronograma Detalhado</div><div class="page-sub">Marcos e entregas mês a mês</div></div>
+  </div>
+  <div class="tl-wrap" id="timeline-detail"></div>
+</div>
+
+<!-- ════ FASE 0 ════ -->
+<div id="view-fase0" class="view">
+  <div class="page-header">
+    <div><div class="page-title" style="color:var(--amber)">🔨 Obra & Pré-lançamento</div><div class="page-sub">Meses 1–3 · Mamute Construções · Orç. 6541-2026</div></div>
+    <div class="pill" style="background:var(--amber-dim);color:var(--amber)">CAPEX R$ 182k</div>
+  </div>
+  <div id="fase0-tasks"></div>
+</div>
+
+<!-- ════ FASE 1 ════ -->
+<div id="view-fase1" class="view">
+  <div class="page-header">
+    <div><div class="page-title" style="color:var(--blue)">◈ Fase 1 · Operação Inicial</div><div class="page-sub">Meses 3–6 · 47 boxes · Breakeven operacional mês 6</div></div>
+    <div class="pill" style="background:var(--blue-dim);color:var(--blue)">47 boxes ativos</div>
+  </div>
+  <div id="fase1-tasks"></div>
+</div>
+
+<!-- ════ FASE 2 ════ -->
+<div id="view-fase2" class="view">
+  <div class="page-header">
+    <div><div class="page-title" style="color:var(--teal)">◈ Fase 2 · Expansão</div><div class="page-sub">Meses 7–18 · CAPEX R$ 110k · crescer para R$ 50k/mês</div></div>
+    <div class="pill" style="background:var(--teal-dim);color:var(--teal)">CAPEX +R$ 110k</div>
+  </div>
+  <div id="fase2-tasks"></div>
+</div>
+
+<!-- ════ FASE 3 ════ -->
+<div id="view-fase3" class="view">
+  <div class="page-header">
+    <div><div class="page-title" style="color:var(--purple)">◈ Fase 3 · Escala & Payback</div><div class="page-sub">Meses 19–34 · CAPEX R$ 110k · R$ 90k/mês · Payback mês 30</div></div>
+    <div class="pill" style="background:var(--purple-dim);color:var(--purple)">CAPEX +R$ 110k</div>
+  </div>
+  <div id="fase3-tasks"></div>
+</div>
+
+<!-- ════ BUDGET ════ -->
+<div id="view-budget" class="view">
+  <div class="page-header">
+    <div><div class="page-title">Orçamento Mamute</div><div class="page-sub">Orçamento N° 6541-2026 · Data 27/03/2026 · Validade 7 dias · Itaguaí, RJ</div></div>
+  </div>
+
+  <!-- Banner Mamute real quote -->
+  <div class="quote-banner">
+    <div>
+      <div class="qb-label">Mamute Estruturas Metálicas</div>
+      <div class="qb-val">85 boxes · 367m²</div>
+      <div class="qb-sub">Orçamento N° 6541-2026 · 27/03/2026</div>
+    </div>
+    <div class="qb-divider"></div>
+    <div>
+      <div class="qb-label">Total Boxes</div>
+      <div class="qb-val" style="color:var(--amber)">R$ 172.775,00</div>
+      <div class="qb-sub">Material + Mão de Obra + Portas</div>
+    </div>
+    <div class="qb-divider"></div>
+    <div>
+      <div class="qb-label">+ Projeto + Frete</div>
+      <div class="qb-val" style="color:var(--text)">R$ 9.300,00</div>
+      <div class="qb-sub">Proj. executivo R$ 5.300 + Frete R$ 4.000</div>
+    </div>
+    <div class="qb-divider"></div>
+    <div>
+      <div class="qb-label">TOTAL GERAL</div>
+      <div class="qb-val" style="color:var(--green)">R$ 182.075,00</div>
+      <div class="qb-sub">Montagem inclusa · Frete não incluso no orç.</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card amber"><div class="kpi-lbl">Material (boxes)</div><div class="kpi-val">R$ 87.052</div><div class="kpi-sub">Perfis galvanizados + chapas</div></div>
+    <div class="kpi-card blue"><div class="kpi-lbl">Mão de Obra</div><div class="kpi-val">R$ 50.107</div><div class="kpi-sub">Fabricação + instalação</div></div>
+    <div class="kpi-card teal" style="border-color:rgba(45,212,191,0.3)"><div class="kpi-lbl">Portas (85 pçs)</div><div class="kpi-val" style="color:var(--teal)">R$ 35.615</div><div class="kpi-sub">1m × 2,1m · pintura eletrost.</div></div>
+    <div class="kpi-card green"><div class="kpi-lbl">Prazo Entrega</div><div class="kpi-val">55–65 dias</div><div class="kpi-sub">Projeto: 25 dias antes</div></div>
+  </div>
+
+  <div class="budget-section">
+    <div class="section-title" style="margin-bottom:14px">Detalhamento · Orçamento Mamute 6541-2026</div>
+    <div class="budget-table-wrap">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Descrição</th><th class="hide-mob">Tipo</th><th class="text-right">Valor (R$)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="fw-600">Item 1 · Boxes Metálicos</td>
+            <td>85 boxes em perfis dobrados e galvanizados, pé direito 2,4m, 367m² total. Portas metálicas de giro com pintura eletrostática. Garantia Mamute 3 anos.</td>
+            <td class="hide-mob"><span class="badge-sm" style="background:var(--amber-dim);color:var(--amber)">Principal</span></td>
+            <td class="text-right fw-600">—</td>
+          </tr>
+          <tr>
+            <td style="padding-left:24px;color:var(--muted)">→ Material</td>
+            <td class="text-muted">Perfis galvanizados, chapas, estrutura metálica</td>
+            <td class="hide-mob"></td>
+            <td class="text-right">R$ 87.052,50</td>
+          </tr>
+          <tr>
+            <td style="padding-left:24px;color:var(--muted)">→ Mão de Obra</td>
+            <td class="text-muted">Fabricação e instalação — montagem inclusa</td>
+            <td class="hide-mob"></td>
+            <td class="text-right">R$ 50.107,20</td>
+          </tr>
+          <tr>
+            <td style="padding-left:24px;color:var(--muted)">→ Portas (85 pçs · 1m×2,1m)</td>
+            <td class="text-muted">Portas metálicas de giro com pintura eletrostática</td>
+            <td class="hide-mob"></td>
+            <td class="text-right">R$ 35.615,00</td>
+          </tr>
+          <tr class="tr-total">
+            <td colspan="2" class="fw-600">SUBTOTAL BOXES</td>
+            <td class="hide-mob"></td>
+            <td class="text-right text-amber fw-600">R$ 172.775,00</td>
+          </tr>
+
+          <tr>
+            <td class="fw-600">Item 2 · Projeto Executivo</td>
+            <td>Projeto executivo de boxes metálicos · área ≈ 490m² · visita técnica · análise de interferências · consultoria de implantação</td>
+            <td class="hide-mob"><span class="badge-sm" style="background:var(--blue-dim);color:var(--blue)">Opcional</span></td>
+            <td class="text-right fw-600">R$ 5.300,00</td>
+          </tr>
+          <tr>
+            <td class="fw-600">Frete (estimado)</td>
+            <td>Transporte da fábrica até Itaguaí, RJ — não incluso no orçamento Mamute</td>
+            <td class="hide-mob"><span class="badge-sm" style="background:var(--purple-dim);color:var(--purple)">Extra</span></td>
+            <td class="text-right fw-600">R$ 4.000,00</td>
+          </tr>
+          <tr>
+            <td class="fw-600" style="color:var(--muted)">Montagem</td>
+            <td class="text-muted">Inclusa no valor de mão de obra (Item 1)</td>
+            <td class="hide-mob"><span class="badge-sm" style="background:var(--green-dim);color:var(--green)">Incluso</span></td>
+            <td class="text-right text-green">INCLUSO</td>
+          </tr>
+
+          <tr class="tr-total">
+            <td colspan="2"><strong>TOTAL GERAL MAMUTE</strong></td>
+            <td class="hide-mob"></td>
+            <td class="text-right text-green fw-600">R$ 182.075,00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="budget-section">
+    <div class="section-title" style="margin-bottom:14px">Condições Contratuais Mamute</div>
+    <div class="budget-table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Detalhe</th></tr></thead>
+        <tbody>
+          <tr><td class="fw-600">Pagamento — Projeto Executivo</td><td>50% sinal + 50% mediante entrega e finalização</td></tr>
+          <tr><td class="fw-600">Pagamento — Boxes</td><td>Sinal 30% + 3 parcelas · condições flexíveis mediante negociação</td></tr>
+          <tr><td class="fw-600">Prazo — Projeto</td><td>25 dias após aprovação</td></tr>
+          <tr><td class="fw-600">Prazo — Boxes</td><td>55 a 65 dias após aprovação</td></tr>
+          <tr><td class="fw-600">Garantia</td><td>3 anos · padrão Mamute</td></tr>
+          <tr><td class="fw-600">Validade do orçamento</td><td>7 dias a partir de 27/03/2026</td></tr>
+          <tr><td class="fw-600">Contato Mamute</td><td>Bruno Galdino · bruno@mamuteestruturas.com.br · (11) 2715-8150</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="budget-section">
+    <div class="section-title" style="margin-bottom:14px">OPEX Fixo Mensal — Custos Operacionais</div>
+    <div class="budget-table-wrap">
+      <table>
+        <thead><tr><th>Categoria</th><th class="hide-mob">Detalhe</th><th class="text-right">Valor/mês</th></tr></thead>
+        <tbody>
+          <tr><td>Aluguel + Funcionário + Luz/Água + Software + Contador</td><td class="hide-mob text-muted">Base operacional fixa</td><td class="text-right fw-600">R$ 18.250</td></tr>
+          <tr><td>Marketing</td><td class="hide-mob text-muted">Google/Meta + materiais locais</td><td class="text-right">R$ 2.000</td></tr>
+          <tr><td>Seguro Obrigatório</td><td class="hide-mob text-muted">Predial + responsabilidade civil</td><td class="text-right">R$ 400</td></tr>
+          <tr class="tr-total"><td colspan="2"><strong>TOTAL OPEX FIXO</strong></td><td class="text-right text-amber fw-600">R$ 20.650</td></tr>
+          <tr><td>Variáveis (10% receita bruta)</td><td class="hide-mob text-muted">Simples 6% + Fundo Reserva 1% + Inadimplência 3%</td><td class="text-right text-muted">10% da RB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════ BOXES ════ -->
+<div id="view-boxes" class="view">
+  <div class="page-header">
+    <div><div class="page-title">Boxes · Mix & Metragem</div><div class="page-sub">367m² Mamute · 85 boxes · Zona A (pequenos) + Zona B (médios)</div></div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi-card blue"><div class="kpi-lbl">Total Boxes</div><div class="kpi-val">85</div><div class="kpi-sub">Zona A + Zona B</div></div>
+    <div class="kpi-card amber"><div class="kpi-lbl">Área Mamute</div><div class="kpi-val">367m²</div><div class="kpi-sub">Orç. 6541-2026 real</div></div>
+    <div class="kpi-card green"><div class="kpi-lbl">Ticket Médio Pequenos</div><div class="kpi-val">R$ 307</div><div class="kpi-sub">Média ponderada P1/P2/P3</div></div>
+    <div class="kpi-card purple"><div class="kpi-lbl">Ticket Médio Médios</div><div class="kpi-val">R$ 570</div><div class="kpi-sub">Média ponderada M1/M2/M3</div></div>
+  </div>
+  <div class="boxes-grid">
+    <div class="box-card">
+      <div class="box-card-title"><span style="background:var(--blue-dim);color:var(--blue);padding:3px 8px;border-radius:5px;font-size:11px;">ZONA A</span>📦 Boxes Pequenos (3–4m²)</div>
+      <div class="box-row"><div class="bl">Box P1 · 1,5m × 2,0m (3m²)</div><div class="bv">19 unid. · R$ 270/mês</div></div>
+      <div class="box-row"><div class="bl">Box P2 · 1,5m × 2,25m (3,4m²)</div><div class="bv">27 unid. · R$ 300/mês</div></div>
+      <div class="box-row"><div class="bl">Box P3 · 2,0m × 2,0m (4m²)</div><div class="bv">9 unid. · R$ 350/mês</div></div>
+      <div class="box-row" style="border-top:1px solid var(--border2);margin-top:4px;padding-top:10px;"><div class="bl fw-600" style="color:var(--text)">SUBTOTAL ZONA A</div><div class="bv text-blue">55 boxes · ~184m²</div></div>
+      <div class="box-row"><div class="bl">Vacância alvo</div><div class="bv">~20% (ref. ASBRASS 2024)</div></div>
+      <div class="box-row"><div class="bl">Corredor</div><div class="bv">1,5m mínimo · NR12</div></div>
+    </div>
+    <div class="box-card">
+      <div class="box-card-title"><span style="background:var(--teal-dim);color:var(--teal);padding:3px 8px;border-radius:5px;font-size:11px;">ZONA B</span>📦 Boxes Médios (5–7,5m²)</div>
+      <div class="box-row"><div class="bl">Box M1 · 2,0m × 2,5m (5m²)</div><div class="bv">11 unid. · R$ 480/mês</div></div>
+      <div class="box-row"><div class="bl">Box M2 · 2,5m × 2,5m (6,25m²)</div><div class="bv">12 unid. · R$ 550/mês</div></div>
+      <div class="box-row"><div class="bl">Box M3 · 2,5m × 3,0m (7,5m²)</div><div class="bv">7 unid. · R$ 680/mês</div></div>
+      <div class="box-row" style="border-top:1px solid var(--border2);margin-top:4px;padding-top:10px;"><div class="bl fw-600" style="color:var(--text)">SUBTOTAL ZONA B</div><div class="bv text-teal">30 boxes · ~183m²</div></div>
+      <div class="box-row"><div class="bl">Vacância alvo</div><div class="bv">~16–18% (B2B Itaguaí)</div></div>
+      <div class="box-row"><div class="bl">Corredor</div><div class="bv">2,0m central · carrinhos</div></div>
+    </div>
+  </div>
+  <div class="budget-table-wrap" style="margin-bottom:24px;">
+    <table>
+      <thead><tr><th>Fase</th><th class="hide-mob">Boxes Ativos</th><th>Ocupação Meta</th><th class="hide-mob">Boxes Faturando</th><th class="text-right">Receita Bruta Est.</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge-sm" style="background:var(--blue-dim);color:var(--blue)">Fase 1</span> M4–6</td><td class="hide-mob">47 boxes (Zona A parcial)</td><td>50%</td><td class="hide-mob">~45 boxes</td><td class="text-right fw-600">R$ 13.800</td></tr>
+        <tr><td><span class="badge-sm" style="background:var(--teal-dim);color:var(--teal)">Fase 2</span> M7–18</td><td class="hide-mob">Todos + expansão</td><td>72%</td><td class="hide-mob">~65 boxes</td><td class="text-right fw-600">R$ 40.000</td></tr>
+        <tr><td><span class="badge-sm" style="background:var(--purple-dim);color:var(--purple)">Fase 3</span> M19–34</td><td class="hide-mob">Capacidade total</td><td>83%</td><td class="hide-mob">~76 boxes</td><td class="text-right fw-600">R$ 90.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════ FINANCIAL ════ -->
+<div id="view-financial" class="view">
+  <div class="page-header">
+    <div><div class="page-title">Projeção Financeira</div><div class="page-sub">Receita · Custos · Fluxo de Caixa Acumulado — 34 meses</div></div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi-card amber"><div class="kpi-lbl">Mamute + demais CAPEX</div><div class="kpi-val">~R$ 347k</div><div class="kpi-sub">Fase 1 total (incl. tech, legal)</div></div>
+    <div class="kpi-card blue"><div class="kpi-lbl">OPEX Fixo/mês</div><div class="kpi-val">R$ 20.650</div><div class="kpi-sub">custo mínimo operacional</div></div>
+    <div class="kpi-card green"><div class="kpi-lbl">Receita Plena F3</div><div class="kpi-val">R$ 90k</div><div class="kpi-sub">~R$ 60k lucro/mês</div></div>
+    <div class="kpi-card purple"><div class="kpi-lbl">Valuation ×3</div><div class="kpi-val">~R$ 925k</div><div class="kpi-sub">baseado em lucro anual</div></div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-title">Receita Bruta × Custos × Fluxo Acumulado (34 meses)</div>
+    <canvas id="financial-chart" height="300"></canvas>
+  </div>
+  <div class="budget-table-wrap">
+    <table>
+      <thead><tr><th>Período</th><th class="hide-mob">Fase</th><th>Receita Bruta</th><th class="hide-mob">Custos Totais</th><th>Lucro Mensal</th><th class="hide-mob">CAPEX</th><th class="text-right">Fluxo Acum.</th></tr></thead>
+      <tbody>
+        <tr><td>Meses 1–3</td><td class="hide-mob"><span class="badge-sm" style="background:var(--amber-dim);color:var(--amber)">Obra</span></td><td>R$ 0</td><td class="hide-mob">R$ 15.000</td><td class="text-red">- R$ 15k</td><td class="hide-mob text-amber">R$ 347k</td><td class="text-right text-red">- R$ 362k</td></tr>
+        <tr><td>Mês 3</td><td class="hide-mob"><span class="badge-sm" style="background:var(--blue-dim);color:var(--blue)">Fase 1</span></td><td>R$ 6.000</td><td class="hide-mob">R$ 21.250</td><td class="text-red">- R$ 15k</td><td class="hide-mob">—</td><td class="text-right text-red">- R$ 377k</td></tr>
+        <tr><td>Mês 4</td><td class="hide-mob"><span class="badge-sm" style="background:var(--blue-dim);color:var(--blue)">Fase 1</span></td><td>R$ 15.000</td><td class="hide-mob">R$ 22.150</td><td class="text-red">- R$ 7k</td><td class="hide-mob">—</td><td class="text-right text-red">- R$ 394k</td></tr>
+        <tr><td>Mês 6 🎯</td><td class="hide-mob"><span class="badge-sm" style="background:var(--blue-dim);color:var(--blue)">Fase 1</span></td><td class="text-green fw-600">R$ 23.000</td><td class="hide-mob">R$ 22.950</td><td class="text-green fw-600">≈ R$ 0</td><td class="hide-mob">—</td><td class="text-right text-amber">BREAKEVEN</td></tr>
+        <tr><td>Mês 7</td><td class="hide-mob"><span class="badge-sm" style="background:var(--teal-dim);color:var(--teal)">Início F2</span></td><td>R$ 25.000</td><td class="hide-mob">R$ 23.150</td><td class="text-green">+ R$ 1,8k</td><td class="hide-mob text-teal">R$ 110k</td><td class="text-right text-red">- R$ 502k</td></tr>
+        <tr><td>Mês 12</td><td class="hide-mob"><span class="badge-sm" style="background:var(--teal-dim);color:var(--teal)">Fase 2</span></td><td>R$ 40.000</td><td class="hide-mob">R$ 24.650</td><td class="text-green">+ R$ 15k</td><td class="hide-mob">—</td><td class="text-right text-red">- R$ 442k</td></tr>
+        <tr><td>Mês 18</td><td class="hide-mob"><span class="badge-sm" style="background:var(--teal-dim);color:var(--teal)">Fase 2</span></td><td>R$ 50.000</td><td class="hide-mob">R$ 25.650</td><td class="text-green">+ R$ 24k</td><td class="hide-mob">—</td><td class="text-right text-red">- R$ 304k</td></tr>
+        <tr><td>Mês 19</td><td class="hide-mob"><span class="badge-sm" style="background:var(--purple-dim);color:var(--purple)">Início F3</span></td><td>R$ 55.000</td><td class="hide-mob">R$ 26.150</td><td class="text-green">+ R$ 28k</td><td class="hide-mob text-purple">R$ 110k</td><td class="text-right text-red">- R$ 385k</td></tr>
+        <tr><td>Mês 24</td><td class="hide-mob"><span class="badge-sm" style="background:var(--purple-dim);color:var(--purple)">Fase 3</span></td><td>R$ 75.000</td><td class="hide-mob">R$ 28.150</td><td class="text-green">+ R$ 46k</td><td class="hide-mob">—</td><td class="text-right text-red">- R$ 166k</td></tr>
+        <tr><td>Mês 30 🏆</td><td class="hide-mob"><span class="badge-sm" style="background:var(--purple-dim);color:var(--purple)">Fase 3</span></td><td class="text-green fw-600">R$ 90.000</td><td class="hide-mob">R$ 29.650</td><td class="text-green fw-600">+ R$ 60k</td><td class="hide-mob">—</td><td class="text-right text-green fw-600">+ R$ 150k PAYBACK</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- Save Toast -->
+<div class="save-toast" id="save-toast">✓ Progresso salvo</div>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-nav">
+  <div class="mob-btn active" id="mob-overview" onclick="setViewMob('overview','mob-overview')"><span class="mob-icon">◈</span>Dashboard</div>
+  <div class="mob-btn" id="mob-timeline" onclick="setViewMob('timeline','mob-timeline')"><span class="mob-icon">◷</span>Cronograma</div>
+  <div class="mob-btn" id="mob-fase0" onclick="setViewMob('fase0','mob-fase0')"><span class="mob-icon">🔨</span>Obra</div>
+  <div class="mob-btn" id="mob-fase1" onclick="setViewMob('fase1','mob-fase1')"><span class="mob-icon">①</span>Fase 1</div>
+  <div class="mob-btn" id="mob-more-btn" onclick="toggleMobMore()"><span class="mob-icon">⋯</span>Mais</div>
+</nav>
+
+<!-- Mobile More Menu -->
+<div class="mob-more-menu" id="mob-more-menu">
+  <div class="mob-more-item" style="color:var(--teal)" onclick="setViewMob('fase2','');toggleMobMore()">⬡ Fase 2 · Expansão</div>
+  <div class="mob-more-item" style="color:var(--purple)" onclick="setViewMob('fase3','');toggleMobMore()">⬡ Fase 3 · Escala</div>
+  <div class="mob-more-item" style="color:var(--amber)" onclick="setViewMob('budget','');toggleMobMore()">◎ Orçamento Mamute</div>
+  <div class="mob-more-item" onclick="setViewMob('boxes','');toggleMobMore()">⬡ Boxes</div>
+  <div class="mob-more-item" onclick="setViewMob('financial','');toggleMobMore()">⟁ Financeiro</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ─── DATA ───────────────────────────────────────────────────────
+const PHASES = {
+  obra: { name: 'Obra', color: '#F59E0B', bg: 'rgba(245,158,11,0.2)' },
+  f1:   { name: 'Fase 1', color: '#4F8EF7', bg: 'rgba(79,142,247,0.2)' },
+  f2:   { name: 'Fase 2', color: '#2DD4BF', bg: 'rgba(45,212,191,0.2)' },
+  f3:   { name: 'Fase 3', color: '#A78BFA', bg: 'rgba(167,139,250,0.2)' },
+};
+const CATS = {
+  obra:   { label:'Construção', color:'#F59E0B', bg:'rgba(245,158,11,0.15)' },
+  legal:  { label:'Jurídico',   color:'#34D399', bg:'rgba(52,211,153,0.12)' },
+  tech:   { label:'Tecnologia', color:'#4F8EF7', bg:'rgba(79,142,247,0.15)' },
+  mkt:    { label:'Marketing',  color:'#F472B6', bg:'rgba(244,114,182,0.15)' },
+  ops:    { label:'Operação',   color:'#2DD4BF', bg:'rgba(45,212,191,0.15)' },
+  financ: { label:'Financeiro', color:'#A78BFA', bg:'rgba(167,139,250,0.15)' },
+  rh:     { label:'RH',         color:'#FB923C', bg:'rgba(251,146,60,0.15)' },
+};
+
+const DEFAULT_TASKS = {
+  obra: [
+    {id:'o1',  name:'Assinar contrato com Mamute Construções (Orç. 6541-2026)', cat:'obra',  month:1, value:'R$ 172.775'},
+    {id:'o2',  name:'Pagar Projeto Executivo Mamute (50% sinal)', cat:'financ', month:1, value:'R$ 2.650'},
+    {id:'o3',  name:'Emitir ART — Cálculo Estrutural 500kg/m²', cat:'legal',  month:1, value:'R$ 10k'},
+    {id:'o4',  name:'Abertura da PJ (CNPJ, Simples Nacional)', cat:'legal',  month:1, value:'R$ 5k'},
+    {id:'o5',  name:'Alvará de funcionamento + licenças municipais', cat:'legal',  month:1, value:''},
+    {id:'o6',  name:'Conta bancária PJ + cartão CNPJ', cat:'financ', month:1, value:''},
+    {id:'o7',  name:'Contratação contador (Simples Nacional)', cat:'financ', month:1, value:'~R$ 600/mês'},
+    {id:'o8',  name:'Sinal 30% boxes Mamute + agendar entrega (55–65 dias)', cat:'financ', month:1, value:'R$ 51.832'},
+    {id:'o9',  name:'Aprovação do Projeto Executivo Mamute (25 dias)', cat:'obra',  month:1, value:''},
+    {id:'o10', name:'Receber e conferir estrutura metálica Mamute', cat:'obra',  month:2, value:''},
+    {id:'o11', name:'Montagem dos 85 boxes (mão de obra inclusa Mamute)', cat:'obra',  month:2, value:'R$ 50.107'},
+    {id:'o12', name:'Instalação das 85 portas metálicas (1m×2,1m)', cat:'obra',  month:2, value:'R$ 35.615'},
+    {id:'o13', name:'Seguro predial + responsabilidade civil carga', cat:'legal',  month:2, value:'R$ 400/mês'},
+    {id:'o14', name:'Instalação elétrica + câmeras + alarmes', cat:'tech',   month:3, value:'R$ 22k'},
+    {id:'o15', name:'Pintura completa (branco gelo, azul portas, cinza chão)', cat:'obra',  month:3, value:'R$ 35k'},
+    {id:'o16', name:'Pagamento final Mamute (parcelas restantes)', cat:'financ', month:3, value:''},
+    {id:'o17', name:'Contratação atendente + zelador', cat:'rh',    month:3, value:'~R$ 5,8k/mês'},
+  ],
+  f1: [
+    {id:'f1-1', name:'Desenvolvimento App MVP + integração Face ID', cat:'tech',  month:3, value:'R$ 40k'},
+    {id:'f1-2', name:'Lançamento site ArmazenaRIO + SEO local Itaguaí', cat:'mkt',   month:3, value:''},
+    {id:'f1-3', name:'Inauguração + evento de lançamento local', cat:'mkt',   month:3, value:''},
+    {id:'f1-4', name:'Protocolo de check-in/check-out + manual do box', cat:'ops',   month:3, value:''},
+    {id:'f1-5', name:'Campanha tráfego pago Google/Meta (Itaguaí)', cat:'mkt',   month:4, value:'R$ 2k/mês'},
+    {id:'f1-6', name:'Parceria com empresas de mudança / logística local', cat:'mkt',   month:4, value:''},
+    {id:'f1-7', name:'Onboarding primeiros clientes B2B Itaguaí', cat:'ops',   month:4, value:''},
+    {id:'f1-8', name:'Fluxo de caixa mensal + DRE simplificado', cat:'financ', month:4, value:''},
+    {id:'f1-9', name:'Atingir 50% ocupação (≈45 boxes)', cat:'ops',   month:6, value:'R$ 13,8k/mês'},
+    {id:'f1-10',name:'Breakeven operacional (R$ 23k receita)', cat:'financ', month:6, value:'Meta mês 6'},
+  ],
+  f2: [
+    {id:'f2-1', name:'Liberar CAPEX Fase 2 (caixa acumulado)', cat:'financ', month:7,  value:'R$ 110k'},
+    {id:'f2-2', name:'Construção pav. superior (mezanino) + novos boxes', cat:'obra',  month:7,  value:'R$ 110k'},
+    {id:'f2-3', name:'Ampliar mix: instalar boxes médios (Zona B)', cat:'ops',   month:8,  value:''},
+    {id:'f2-4', name:'Ampliar campanha digital — Google Maps + remarketing', cat:'mkt',   month:8,  value:'+R$ 1k/mês'},
+    {id:'f2-5', name:'Parcerias B2B: e-commerce, distribuidoras Itaguaí/Sepetiba', cat:'mkt',   month:9,  value:''},
+    {id:'f2-6', name:'Contratação 2º funcionário ou terceirização limpeza', cat:'rh',    month:10, value:'+R$ 2,8k/mês'},
+    {id:'f2-7', name:'Atualização App — monitoramento 24h', cat:'tech',  month:12, value:''},
+    {id:'f2-8', name:'Atingir 72% ocupação (≈65 boxes, R$ 40k)', cat:'ops',   month:12, value:'Meta mês 12'},
+    {id:'f2-9', name:'Reserva para CAPEX Fase 3 (acúmulo de caixa)', cat:'financ', month:18, value:'R$ 110k'},
+    {id:'f2-10',name:'Renovação contrato para expansão F3', cat:'obra',  month:17, value:''},
+  ],
+  f3: [
+    {id:'f3-1', name:'Liberar CAPEX Fase 3 (caixa operacional)', cat:'financ', month:19, value:'R$ 110k'},
+    {id:'f3-2', name:'Construção e finalização total 85 boxes + automação', cat:'obra',  month:19, value:'R$ 110k'},
+    {id:'f3-3', name:'Automação total: Face ID, acesso 24h sem presença', cat:'tech',  month:20, value:''},
+    {id:'f3-4', name:'Estratégia de preços dinâmicos por demanda', cat:'ops',   month:21, value:''},
+    {id:'f3-5', name:'Parcerias imobiliárias + condomínios regionais', cat:'mkt',   month:22, value:''},
+    {id:'f3-6', name:'Atingir 83% ocupação (≈76 boxes, R$ 75k)', cat:'ops',   month:24, value:'Meta mês 24'},
+    {id:'f3-7', name:'Receita R$ 90k/mês (plena operação)', cat:'financ', month:28, value:'R$ 90k/mês'},
+    {id:'f3-8', name:'PAYBACK: fluxo acumulado positivo', cat:'financ', month:30, value:'+ R$ 150k'},
+    {id:'f3-9', name:'Avaliação Valuation × 3 (lucratividade)', cat:'financ', month:34, value:'~R$ 925k'},
+    {id:'f3-10',name:'Plano de expansão para 2ª unidade', cat:'ops',   month:34, value:''},
+  ]
+};
+// Add done:false
+Object.values(DEFAULT_TASKS).forEach(arr => arr.forEach(t => { if(t.done===undefined) t.done=false; t.phase=t.phase||Object.keys(DEFAULT_TASKS).find(k=>DEFAULT_TASKS[k].includes(t))||'obra'; }));
+
+// ─── STATE ─────────────────────────────────────────
+const STORAGE_KEY = 'ario_tasks_v2';
+let tasks = loadTasks();
+let currentView = 'overview';
+let currentMonth = 1;
+let financialChart = null;
+
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      // Merge: keep saved done states, use default for new tasks
+      const merged = {};
+      Object.keys(DEFAULT_TASKS).forEach(ph => {
+        merged[ph] = DEFAULT_TASKS[ph].map(dt => {
+          const saved_t = (parsed[ph]||[]).find(st => st.id === dt.id);
+          return { ...dt, done: saved_t ? saved_t.done : false };
+        });
+      });
+      return merged;
+    }
+  } catch(e) {}
+  return deepCopy(DEFAULT_TASKS);
+}
+
+function saveTasks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    showToast();
+  } catch(e) {}
+}
+
+function deepCopy(o) { return JSON.parse(JSON.stringify(o)); }
+
+function showToast() {
+  const t = document.getElementById('save-toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ─── NAVIGATION ─────────────────────────────────────
+function setView(v, navEl) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  if (navEl) navEl.classList.add('active');
+  else { const ni = document.getElementById('nav-'+v); if(ni) ni.classList.add('active'); }
+  currentView = v;
+  if (v === 'overview')   renderOverview();
+  if (v === 'timeline')   renderTimeline();
+  if (v === 'financial')  renderFinancial();
+  if (v === 'fase0') renderPhaseView('obra','fase0-tasks');
+  if (v === 'fase1') renderPhaseView('f1','fase1-tasks');
+  if (v === 'fase2') renderPhaseView('f2','fase2-tasks');
+  if (v === 'fase3') renderPhaseView('f3','fase3-tasks');
+  window.scrollTo(0,0);
+}
+
+function setViewMob(v, mobId) {
+  setView(v);
+  document.querySelectorAll('.mob-btn').forEach(b => b.classList.remove('active'));
+  if (mobId) { const mb = document.getElementById(mobId); if(mb) mb.classList.add('active'); }
+  closeSidebar();
+}
+
+// ─── SIDEBAR MOBILE ─────────────────────────────────
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('mob-overlay').classList.add('open');
+  document.getElementById('close-btn').style.display = 'block';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mob-overlay').classList.remove('open');
+}
+function toggleMobMore() {
+  const m = document.getElementById('mob-more-menu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+document.addEventListener('click', e => {
+  const menu = document.getElementById('mob-more-menu');
+  const btn = document.getElementById('mob-more-btn');
+  if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+    menu.style.display = 'none';
+  }
+});
+
+// ─── TOGGLE TASK ─────────────────────────────────────
+function toggleTask(phKey, taskId) {
+  const t = (tasks[phKey]||[]).find(t => t.id === taskId);
+  if (!t) return;
+  t.done = !t.done;
+  saveTasks();
+  if (currentView === 'overview') renderOverview();
+  else if (currentView === 'fase0') renderPhaseView('obra','fase0-tasks');
+  else if (currentView === 'fase1') renderPhaseView('f1','fase1-tasks');
+  else if (currentView === 'fase2') renderPhaseView('f2','fase2-tasks');
+  else if (currentView === 'fase3') renderPhaseView('f3','fase3-tasks');
+}
+
+// ─── OVERVIEW ────────────────────────────────────────
+function renderOverview() {
+  renderPhaseStrip();
+  renderProgressBars();
+  renderTasksSummary();
+  renderNextTasks();
+}
+
+function renderPhaseStrip() {
+  const ticks = document.getElementById('month-ticks');
+  if (!ticks) return;
+  let html = '';
+  for (let m = 1; m <= 34; m++) {
+    const major = m % 6 === 0 || m === 1 || m === 34;
+    html += `<div class="tick ${major?'major':''}" style="flex:${major?1.3:1}">${major?'M'+m:''}</div>`;
+  }
+  ticks.innerHTML = html;
+  updateMonth(currentMonth);
+}
+
+function updateMonth(m) {
+  currentMonth = parseInt(m);
+  const pct = ((m-1)/33)*100;
+  const line = document.getElementById('progress-line');
+  const lbl  = document.getElementById('progress-label');
+  const sv   = document.getElementById('slider-month-val');
+  const sn   = document.getElementById('slider-month-num');
+  const cl   = document.getElementById('current-month-label');
+  if (line) line.style.left = pct+'%';
+  if (lbl)  lbl.textContent  = 'Mês '+m;
+  if (sv)   sv.textContent   = 'Mês '+m;
+  if (sn)   sn.textContent   = m;
+  if (cl)   cl.textContent   = 'Mês '+m;
+}
+
+function renderProgressBars() {
+  const c = document.getElementById('phase-progress-bars');
+  if (!c) return;
+  const phases = ['obra','f1','f2','f3'];
+  const names  = ['🔨 Obra','Fase 1','Fase 2','Fase 3'];
+  const colors = ['var(--obra)','var(--f1)','var(--f2)','var(--f3)'];
+  let html = '';
+  phases.forEach((ph,i) => {
+    const all  = tasks[ph]||[];
+    const done = all.filter(t=>t.done).length;
+    const pct  = all.length ? Math.round(done/all.length*100) : 0;
+    html += `<div class="prog-bar-wrap">
+      <div class="prog-bar-label"><span>${names[i]}</span><span style="color:var(--muted)">${done}/${all.length} · <span style="color:${colors[i]};font-weight:600">${pct}%</span></span></div>
+      <div class="prog-bar-track"><div class="prog-bar-fill" style="width:${pct}%;background:${colors[i]}"></div></div>
+    </div>`;
+  });
+  c.innerHTML = html;
+}
+
+function renderTasksSummary() {
+  const c = document.getElementById('tasks-summary');
+  if (!c) return;
+  let total=0, done=0;
+  Object.values(tasks).forEach(arr => { total+=arr.length; done+=arr.filter(t=>t.done).length; });
+  const pct = total ? Math.round(done/total*100) : 0;
+  c.innerHTML = `
+    <div style="display:flex;gap:24px;margin-bottom:16px;">
+      <div><div style="font-size:28px;font-family:'Syne',sans-serif;font-weight:700;color:var(--green)">${done}</div><div style="font-size:11px;color:var(--muted)">Concluídas</div></div>
+      <div><div style="font-size:28px;font-family:'Syne',sans-serif;font-weight:700;color:var(--amber)">${total-done}</div><div style="font-size:11px;color:var(--muted)">Pendentes</div></div>
+      <div><div style="font-size:28px;font-family:'Syne',sans-serif;font-weight:700;">${total}</div><div style="font-size:11px;color:var(--muted)">Total</div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-bar-label"><span>Progresso Geral</span><span style="color:var(--green);font-weight:600">${pct}%</span></div>
+      <div class="prog-bar-track"><div class="prog-bar-fill" style="width:${pct}%;background:var(--green)"></div></div>
+    </div>`;
+}
+
+function renderNextTasks() {
+  const c = document.getElementById('next-tasks-list');
+  if (!c) return;
+  const all = [];
+  Object.entries(tasks).forEach(([ph,arr]) => arr.forEach(t => { if(!t.done) all.push({...t,phKey:ph}); }));
+  all.sort((a,b)=>(a.month||99)-(b.month||99));
+  const top = all.slice(0,6);
+  if (!top.length) { c.innerHTML='<div style="color:var(--muted);font-size:13px;padding:12px 0">🎉 Todas as tarefas concluídas!</div>'; return; }
+  let html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;">';
+  top.forEach(t => {
+    const cat = CATS[t.cat]||CATS.ops;
+    const phColor = PHASES[t.phKey]?.color||'var(--muted)';
+    html += taskHTML(t, t.phKey, cat, phColor);
+  });
+  html += '</div>';
+  c.innerHTML = html;
+}
+
+function taskHTML(t, phKey, cat, phColor) {
+  return `<div class="task-item ${t.done?'done':''}" onclick="toggleTask('${phKey}','${t.id}')">
+    <div class="task-top">
+      <div class="task-check ${t.done?'checked':''}" id="chk-${t.id}">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="task-name">${t.name}</div>
+    </div>
+    <div class="task-meta">
+      <span class="task-tag" style="background:${cat.bg};color:${cat.color}">${cat.label}</span>
+      <span class="task-date" style="color:${phColor}">Mês ${t.month}</span>
+      ${t.value?`<span class="task-value">${t.value}</span>`:''}
+    </div>
+  </div>`;
+}
+
+// ─── PHASE VIEW ──────────────────────────────────────
+function renderPhaseView(phKey, containerId) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  const phTasks = tasks[phKey]||[];
+  const done  = phTasks.filter(t=>t.done).length;
+  const total = phTasks.length;
+  const pct   = total ? Math.round(done/total*100) : 0;
+  const ph    = PHASES[phKey];
+  const byMonth = {};
+  phTasks.forEach(t => { const m=t.month||1; if(!byMonth[m]) byMonth[m]=[]; byMonth[m].push(t); });
+
+  let html = `<div class="kpi-row" style="margin-bottom:20px;">
+    <div class="kpi-card" style="border-color:${ph.color}33">
+      <div class="kpi-lbl">Progresso</div>
+      <div class="kpi-val" style="color:${ph.color}">${pct}%</div>
+      <div class="kpi-sub">${done} de ${total} tarefas</div>
+    </div>
+    <div class="kpi-card" style="border-color:${ph.color}33;grid-column:span 3">
+      <div style="margin-bottom:6px;font-size:12px;color:var(--muted)">${done} concluídas · ${total-done} pendentes</div>
+      <div class="prog-bar-track"><div class="prog-bar-fill" style="width:${pct}%;background:${ph.color}"></div></div>
+    </div>
+  </div><div style="display:flex;flex-direction:column;gap:16px;">`;
+
+  Object.keys(byMonth).sort((a,b)=>+a-+b).forEach(m => {
+    html += `<div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">📅 Mês ${m}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;">`;
+    byMonth[m].forEach(t => {
+      const cat = CATS[t.cat]||CATS.ops;
+      html += taskHTML(t, phKey, cat, ph.color);
+    });
+    html += `</div></div>`;
+  });
+  html += '</div>';
+  c.innerHTML = html;
+}
+
+// ─── TIMELINE ────────────────────────────────────────
+const TIMELINE_DATA = [
+  { month:1,  phase:'obra', label:'Mês 1 · Início', events:[
+    {title:'✍️ Contrato Mamute assinado',       desc:'Orç. 6541-2026 · R$ 172.775 · 85 boxes · prazo 55–65 dias · projeto executivo R$ 5.300', value:'R$ 182k'},
+    {title:'🏢 Abertura da PJ',                 desc:'CNPJ, Simples Nacional, conta bancária PJ, contratação de contador'},
+    {title:'⚖️ Licenças e ART estrutural',       desc:'ART 500kg/m², alvará de funcionamento, licença municipal'},
+  ], receita:0, custos:15000, capex:347000},
+  { month:2,  phase:'obra', label:'Mês 2', events:[
+    {title:'🏗️ Fabricação e entrega Mamute',     desc:'Perfis galvanizados, chapas estruturais, 85 portas 1m×2,1m — saída da fábrica'},
+    {title:'📦 Montagem dos 85 boxes',           desc:'Mão de obra inclusa Mamute · pé direito 2,4m · garantia 3 anos'},
+    {title:'🛡️ Seguro predial + carga',          desc:'R$ 400/mês · obrigatório para operação'},
+  ], receita:0, custos:15000, capex:0},
+  { month:3,  phase:'f1',   label:'Mês 3 · INAUGURAÇÃO', events:[
+    {title:'🎨 Pintura & acabamento final',      desc:'Branco gelo (paredes) · azul (portas Mamute) · cinza (chão)'},
+    {title:'💡 Elétrica, câmeras e alarmes',     desc:'Infraestrutura de segurança e monitoramento 24h'},
+    {title:'🚀 Inauguração ArmazenaRIO',         desc:'Abertura ao público · primeiros contratos · App MVP em testes'},
+    {title:'👥 Time contratado',                 desc:'Atendente (R$ 3.044/mês) + zelador (R$ 2.816/mês)'},
+  ], receita:6000, custos:21250, capex:0},
+  { month:4,  phase:'f1',   label:'Mês 4', events:[
+    {title:'📱 App MVP + Face ID ao vivo',       desc:'R$ 40k investidos · acesso digital, contratos online, monitoramento'},
+    {title:'📣 Tráfego pago ativo',              desc:'Google Ads + Meta · Itaguaí, Seropédica, Nova Iguaçu · R$ 2k/mês'},
+    {title:'🤝 Parcerias comerciais',            desc:'Empresas de mudança, logística, e-commerce local · onboarding B2B'},
+  ], receita:15000, custos:22150, capex:0},
+  { month:6,  phase:'f1',   label:'Mês 6 · BREAKEVEN 🎯', events:[
+    {title:'⚖️ Breakeven operacional',           desc:'Receita ≈ R$ 23k · todos os custos cobertos · fluxo positivo', value:'META'},
+    {title:'📊 50% ocupação',                    desc:'~45 boxes ocupados · ticket médio R$ 310 · revisão de preços'},
+  ], receita:23000, custos:22950, capex:0},
+  { month:7,  phase:'f2',   label:'Mês 7 · EXPANSÃO', events:[
+    {title:'💰 CAPEX Fase 2 liberado',           desc:'R$ 110k do caixa operacional · início construção pav. superior', value:'R$ 110k'},
+    {title:'🏗️ Construção mezanino + novos boxes',desc:'Zona B (médios) · capacidade expandida'},
+  ], receita:25000, custos:23150, capex:110000},
+  { month:12, phase:'f2',   label:'Mês 12', events:[
+    {title:'📈 72% ocupação',                    desc:'~65 boxes faturando · R$ 40k/mês receita bruta'},
+    {title:'🤖 App atualizado',                  desc:'Monitoramento 24h, pagamento recorrente automático'},
+  ], receita:40000, custos:24650, capex:0},
+  { month:18, phase:'f2',   label:'Mês 18', events:[
+    {title:'💼 Receita R$ 50k estabilizada',     desc:'Fase 2 madura · acumulando caixa para expansão final'},
+    {title:'🏦 Reserva CAPEX Fase 3',            desc:'R$ 110k separados para obras da expansão final'},
+  ], receita:50000, custos:25650, capex:0},
+  { month:19, phase:'f3',   label:'Mês 19 · ESCALA', events:[
+    {title:'🚀 CAPEX Fase 3 liberado',           desc:'R$ 110k · conclusão total dos 85 boxes · automação completa', value:'R$ 110k'},
+    {title:'🤖 Automação total',                 desc:'Face ID 24h, acesso sem presença humana, contratos 100% digitais'},
+  ], receita:55000, custos:26150, capex:110000},
+  { month:24, phase:'f3',   label:'Mês 24', events:[
+    {title:'📦 83% ocupação · R$ 75k',           desc:'~76 boxes faturando · lucro mensal ~R$ 47k'},
+    {title:'🏘️ Parcerias imobiliárias',          desc:'Condomínios, imobiliárias, grandes empresas logísticas da região'},
+  ], receita:75000, custos:28150, capex:0},
+  { month:30, phase:'f3',   label:'Mês 30 · PAYBACK 🏆', events:[
+    {title:'🏆 PAYBACK alcançado',               desc:'Fluxo de caixa acumulado positivo em +R$ 150.000', value:'+R$ 150k'},
+    {title:'💰 Receita R$ 90k/mês',             desc:'Plena operação · lucro ~R$ 60k/mês · valuation ~R$ 925k'},
+  ], receita:90000, custos:29650, capex:0},
+  { month:34, phase:'f3',   label:'Mês 34 · FINAL', events:[
+    {title:'📊 Valuation × 3 consolidado',       desc:'Lucro anual ~R$ 370k · valuation projetado ~R$ 925k'},
+    {title:'🗺️ Plano para 2ª unidade',           desc:'Expansão para nova unidade ou nova cidade com capital próprio'},
+  ], receita:90000, custos:29650, capex:0},
+];
+
+function renderTimeline() {
+  const c = document.getElementById('timeline-detail');
+  if (!c) return;
+  let html = '';
+  TIMELINE_DATA.forEach(row => {
+    const ph = PHASES[row.phase];
+    const lucro = row.receita - row.custos;
+    const lColor = lucro >= 0 ? 'var(--green)' : 'var(--red)';
+    html += `<div class="tl-row">
+      <div class="tl-month" style="border-color:${ph.color}33">
+        <div class="month-num" style="color:${ph.color}">${row.month}</div>
+        <div class="month-lbl">mês</div>
+      </div>
+      <div class="tl-phase-dot"><div class="tl-phase-line" style="background:${ph.bg};border:1px solid ${ph.color}44"></div></div>
+      <div class="tl-content">
+        <div style="font-size:10px;font-weight:600;color:${ph.color};text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">${ph.name} · ${row.label}</div>
+        ${row.events.map(e=>`<div class="tl-event">
+          <div class="tl-event-title">${e.title}${e.value?`<span style="font-size:10px;font-weight:700;color:var(--amber);background:var(--amber-dim);padding:2px 7px;border-radius:4px;">${e.value}</span>`:''}</div>
+          <div class="tl-event-desc">${e.desc}</div>
+        </div>`).join('')}
+      </div>
+      <div class="tl-metrics">
+        <div class="tl-metric"><div class="ml">Receita</div><div class="mv" style="color:var(--green)">R$ ${(row.receita/1000).toFixed(0)}k</div></div>
+        <div class="tl-metric"><div class="ml">Custos</div><div class="mv" style="color:var(--red)">R$ ${(row.custos/1000).toFixed(0)}k</div></div>
+        <div class="tl-metric"><div class="ml">Resultado</div><div class="mv" style="color:${lColor}">${lucro>=0?'+':''}R$ ${Math.abs(lucro/1000).toFixed(0)}k</div></div>
+        ${row.capex?`<div class="tl-metric"><div class="ml">CAPEX</div><div class="mv" style="color:var(--amber)">R$ ${(row.capex/1000).toFixed(0)}k</div></div>`:''}
+      </div>
+    </div>`;
+  });
+  c.innerHTML = html;
+}
+
+// ─── FINANCIAL CHART ─────────────────────────────────
+function renderFinancial() {
+  const ctx = document.getElementById('financial-chart');
+  if (!ctx) return;
+  if (financialChart) { financialChart.destroy(); financialChart = null; }
+  const receitas = [0,0,4000,12500,17150,17150,20000,25000,27000,30000,34300,34300,34300,34300,34300,34300,34300,34300,34300,35000,40000,45000,46000,47000,48000,49500,51450,51450,51450,51450,51450,51450,51450,51450];
+  const custos   = [15000,2000,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650,20650];
+  const capexSch = [347000,0,0,0,0,0,110000,0,0,0,0,0,0,0,0,0,0,0,110000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  let acc = -362000;
+  const acumulado = [acc];
+  for (let i=1;i<34;i++) { acc += (receitas[i]-custos[i]-capexSch[i]); acumulado.push(Math.round(acc)); }
+  const months = Array.from({length:34},(_,i)=>'M'+(i+1));
+  financialChart = new Chart(ctx, {
+    type:'bar',
+    data:{ labels:months, datasets:[
+      {label:'Receita Bruta', data:receitas, backgroundColor:'rgba(52,211,153,0.7)', borderColor:'rgba(52,211,153,1)', borderWidth:1, borderRadius:3, order:2},
+      {label:'Custos Totais', data:custos,   backgroundColor:'rgba(248,113,113,0.5)', borderColor:'rgba(248,113,113,0.8)', borderWidth:1, borderRadius:3, order:3},
+      {label:'Fluxo Acumulado', data:acumulado, type:'line', borderColor:'#4F8EF7', backgroundColor:'rgba(79,142,247,0.08)', borderWidth:2, pointRadius:2, tension:0.4, yAxisID:'y2', order:1},
+    ]},
+    options:{
+      responsive:true, interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{labels:{color:'#7A7E96',font:{size:11}}},
+        tooltip:{backgroundColor:'#1A1D28',borderColor:'#2D3142',borderWidth:1,titleColor:'#E8EAF0',bodyColor:'#7A7E96',
+          callbacks:{label:ctx=>{const v=ctx.raw;return ` ${ctx.dataset.label}: R$ ${v>=0?'':'- '}${Math.abs(v/1000).toFixed(0)}k`;}}}
+      },
+      scales:{
+        x:{ticks:{color:'#555A72',font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{position:'left',ticks:{color:'#555A72',font:{size:10},callback:v=>'R$'+v/1000+'k'},grid:{color:'rgba(255,255,255,0.04)'}},
+        y2:{position:'right',ticks:{color:'#4F8EF7',font:{size:10},callback:v=>v/1000+'k'},grid:{display:false}}
+      }
+    }
+  });
+}
+
+// ─── INIT ────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Hide mobile topbar on desktop
+  const topbar = document.getElementById('mob-topbar');
+  if (window.innerWidth > 768 && topbar) topbar.style.display = 'none';
+  window.addEventListener('resize', () => {
+    if (topbar) topbar.style.display = window.innerWidth > 768 ? 'none' : 'flex';
+  });
+  renderPhaseStrip();
+  renderProgressBars();
+  renderTasksSummary();
+  renderNextTasks();
+  document.getElementById('nav-overview').classList.add('active');
+});
+</script>
+</body>
+</html>
